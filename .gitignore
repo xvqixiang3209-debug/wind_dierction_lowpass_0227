@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+logs/
+*.log
+
+# Backup/restore dirs
+.codex_compare_original/
+.codex_restore_backup_*/
+
+# Model files (large files)
+models/
+*.pth
+*.pt
+*.h5
+*.pb
+*.onnx
+*.ckpt
