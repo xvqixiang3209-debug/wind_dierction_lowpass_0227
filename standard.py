@@ -66,7 +66,7 @@ import json
 import os
 import sys
 # 读取路径 (确保路径和保存时一致)
-load_path = os.path.join('/data02/AIUnet/dataset_fixedmask/mean_velocities.json')
+load_path = r'D:\Unet\dataset\mean_velocities.json'
 with open(load_path, 'r') as f:
     # 这一步就把 json 完美还原成了 Python 字典
     v_mean = json.load(f)
@@ -79,8 +79,8 @@ for mod in modules:
 
 
 # 1. 路径设置
-cfd_input_stand = os.path.join('/data02/AIUnet/dataset_fixedmask/Norm_ave_rot')
-cfd_output_stand = os.path.join('/data02/AIUnet/dataset_fixedmask/Norm_ave_rot_stand')
+cfd_input_stand = r'D:\Unet\dataset\Norm_ave_rot'
+cfd_output_stand = r'D:\Unet\dataset\Norm_ave_rot_stand'
 
 # 创建输出目录
 os.makedirs(cfd_output_stand, exist_ok=True)

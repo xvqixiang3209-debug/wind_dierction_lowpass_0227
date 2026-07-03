@@ -21,7 +21,7 @@ model_args:
 data_args:
 
   base_path:  "D:/Unet/dataset" 
-  stats_path: ""  # 本机未找到 dataset_minmax.json，留空则跳过反归一化统计文件
+  stats_path: "D:/Unet/dataset/mean_velocities.json"  #反归一化路径
 
 
   # # 新增空间维度配置
@@ -56,9 +56,10 @@ data_args:
   # test_conditions: ['v6','v34','v73','v1','v2','v3','v4','v6','v7','v8','v9','v10']  # v3作为测试集
   # val_conditions: ['v50','v100','v250','v300','v350']   # v2作为验证集
 
-  test_conditions: ['v9']
+  test_conditions: ['v148']
 
-  val_conditions: ['v9','v37','v41','v45','v77','v81']   # v2作为验证集
+  val_conditions: ['v90','v100','v110','v120','v130','v140','v150','v160','v170','v180','v190','v210','v220']   # v2作为验证集
+  use_angles: ['0angle', '45angle']
 
   pin_memory: true
   persistent_workers: true

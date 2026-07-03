@@ -57,6 +57,7 @@ def main(args):
 
     model_args = hyperparams['model_args']
     data_args = hyperparams['data_args']
+    data_args['use_angles'] = ['0angle', '45angle']
     tags = []
     group = None
 
@@ -80,7 +81,7 @@ def main(args):
 
     #创建日志文件夹
 
-    log_dir = Path(CONFIG_PATH) / 'logs' / model_args['model_name']
+    log_dir = Path(r'D:\Unet\Tem_logs') / model_args['model_name']
     os.makedirs(log_dir, exist_ok=True)
 
     wandb_id = None
@@ -98,7 +99,7 @@ def main(args):
         group=group,
         tags=tags,
         config={**model_args, **data_args},
-        version="0512-cnn-windf-4angle-ave" #########  自定义log命名
+        version="0615-cnn-lowfreq-f16-0-45" #########  自定义log命名
     )
 
     #回调一：模型保存---自动保存损失最小

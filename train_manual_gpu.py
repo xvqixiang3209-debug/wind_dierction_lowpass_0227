@@ -76,7 +76,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="config/unet.yaml")
     parser.add_argument("--epochs", type=int, default=None)
-    parser.add_argument("--save-dir", default=r"D:\Unet\logs\unet\manual_gpu")
+    parser.add_argument("--save-dir", default=r"D:\Unet\wind_dierction_lowpass_0227\logs\unet\manual_gpu")
     parser.add_argument("--shuffle", action="store_true")
     parser.add_argument("--no-validate", action="store_true")
     args = parser.parse_args()

@@ -86,26 +86,22 @@ class MAE(nn.Module):
     def forward(self, predictions, targets):
 
 
-        predictions = predictions.contiguous()
-        targets = targets.contiguous()
-
         nan_mask = ~torch.isnan(targets)
         if not nan_mask.any():
             # 没有有效值时返回NaN或0
             return torch.tensor(float('nan'), device=predictions.device, requires_grad=True)
 
-        absolute_diff = torch.abs(predictions - targets)
-        if nan_mask.all():
-            return torch.mean(absolute_diff)
+        valid_predictions = predictions[nan_mask]
+        valid_targets = targets[nan_mask]
+
+        absolute_diff = torch.abs(valid_predictions - valid_targets)
 
         if self.lat_adjusted and self.weights is not None:
-            weights = self.weights.to(predictions.device)
-            weighted_diff = torch.where(nan_mask, absolute_diff * weights, torch.zeros_like(absolute_diff))
-            valid_weights = torch.where(nan_mask, torch.ones_like(absolute_diff) * weights, torch.zeros_like(absolute_diff))
+            valid_weights = self.weights[nan_mask]
+            weighted_diff = absolute_diff * valid_weights
             mean_absolute_error = torch.sum(weighted_diff) / torch.sum(valid_weights)
         else:
-            valid_diff = torch.where(nan_mask, absolute_diff, torch.zeros_like(absolute_diff))
-            mean_absolute_error = torch.sum(valid_diff) / nan_mask.sum()
+            mean_absolute_error = torch.mean(absolute_diff)
 
         return mean_absolute_error
 

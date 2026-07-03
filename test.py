@@ -5,8 +5,8 @@ from pathlib import Path
 from tqdm import tqdm  # 用于显示进度条
 
 # ================= 配置区域 =================
-INPUT_DIR = "/data02/AIUnet/dataset_fixedmask/Norm_tem_rot"  # 输入数据目录，包含 .npy 文件
-OUTPUT_DIR = "/data02/AIUnet/dataset_fixedmask/Norm_tem_rot/plots"
+INPUT_DIR = r"D:\Unet\dataset\Norm_tem_rot"  # 输入数据目录，包含 .npy 文件
+OUTPUT_DIR = r"D:\Unet\dataset\Norm_tem_rot\plots"
 
 CUSTOM_VMIN = 0     # 自定义最小值
 CUSTOM_VMAX = 2     # 自定义最大值

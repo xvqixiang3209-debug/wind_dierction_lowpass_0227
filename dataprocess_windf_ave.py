@@ -66,7 +66,8 @@ class WindDataset(Dataset):
         
         # 扫描数据目录
         input_dir = os.path.join(base_path, 'inflow_data')  # 入流+掩码数据目录 (.pt文件)
-        cfd_dir = os.path.join(base_path, 'Norm_ave_rot')  # CFD输出数据目录 (.npy文件)
+        cfd_dir = os.path.join(base_path, 'cfddata_ave_lowfreq_f16')  # CFD输出数据目录 (.npy文件)
+
         
         # 获取所有.pt文件
         pt_files = [f for f in os.listdir(input_dir) if f.endswith('.pt')]
@@ -88,6 +89,10 @@ class WindDataset(Dataset):
             if match:
                 condition = match.group(1)  # v1, v2等
                 angle = match.group(2)      # 0angle, 45angle等
+
+                use_angles = self.data_args.get('use_angles', None)
+                if use_angles is not None and angle not in use_angles:
+                    continue
                 
                 # 构建文件路径
                 input_path = os.path.join(input_dir, pt_file)  # .pt文件路径
@@ -95,7 +100,7 @@ class WindDataset(Dataset):
                     
 
                 # CFD输出文件路径: v*_Rencai_park_*angle_wind_3D.npy
-                cfd_filename = f"{condition}_Rencai_park_{angle}_ave_wind_3D.npy"
+                cfd_filename = f"{condition}_LG_{angle}_ave.npy"
                 cfd_path = os.path.join(cfd_dir, cfd_filename)
                 
                 # 添加到样本列表

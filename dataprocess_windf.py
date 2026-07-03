@@ -88,6 +88,10 @@ class WindDataset(Dataset):
             if match:
                 condition = match.group(1)  # v1, v2等
                 angle = match.group(2)      # 0angle, 45angle等
+
+                use_angles = self.data_args.get('use_angles', None)
+                if use_angles is not None and angle not in use_angles:
+                    continue
                 
                 # 构建文件路径
                 input_path = os.path.join(input_dir, pt_file)  # .pt文件路径

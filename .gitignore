@@ -30,6 +30,10 @@ Thumbs.db
 # Project specific
 logs/
 *.log
+a2000_env.tar.gz
+a2000_env_explicit.txt
+a2000_env_no_builds.yml
+ave_tem_compare_v200/
 
 # Backup/restore dirs
 .codex_compare_original/

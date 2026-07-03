@@ -80,7 +80,7 @@ def main(args):
 
     #创建日志文件夹
 
-    log_dir = Path(CONFIG_PATH) / 'logs' / model_args['model_name']
+    log_dir = Path(r'D:\Unet\Tem_logs') / model_args['model_name']
     os.makedirs(log_dir, exist_ok=True)
 
     wandb_id = None

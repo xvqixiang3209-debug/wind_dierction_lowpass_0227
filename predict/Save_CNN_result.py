@@ -8,7 +8,7 @@ import importlib
 from tqdm import tqdm
 
 # 输出保存路径
-save_root = "/data02/Unet/dataset"
+save_root = r"D:\Unet\dataset"
 os.makedirs(save_root, exist_ok=True)
 os.makedirs(os.path.join(save_root, 'cnn_pred'), exist_ok=True) # �� 新增
 os.makedirs(os.path.join(save_root, 'cnn_diff'), exist_ok=True) # �� 新增
@@ -17,7 +17,7 @@ def generate_all_splits_predictions():
     # ==========================================
     # 1. 环境与路径设置
     # ==========================================
-    project_root = "/data02/Unet/wind_dierction_lowpass_0227"
+    project_root = r"D:\Unet\wind_dierction_lowpass_0227"
     sys.path.append(project_root)
     
     # 重新加载模块
@@ -33,7 +33,7 @@ def generate_all_splits_predictions():
         return torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     
     # Mean Velocity 路径
-    mean_json_path = '/data02/Unet/dataset/mean_velocities.json'
+    mean_json_path = r'D:\Unet\dataset\mean_velocities.json'
     with open(mean_json_path, 'r') as f:
         mean_dict = json.load(f)
 
@@ -47,7 +47,7 @@ def generate_all_splits_predictions():
     model_args = config['model_args']
     data_args = config['data_args']
 
-    checkpoint_path = os.path.join( "/data02/Unet/Tem_logs/unet/AI-CFD/0529-cnn-431-8dir-uvmap/checkpoints/epoch=281-val_loss=0.0654.ckpt")
+    checkpoint_path = r"D:\Unet\Tem_logs\unet\AI-CFD\0529-cnn-431-8dir-uvmap\checkpoints\epoch=281-val_loss=0.0654.ckpt"
     device = get_device()
     checkpoint = torch.load(checkpoint_path, map_location=device)
 
